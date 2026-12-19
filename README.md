@@ -1,8 +1,5 @@
 # libprg: Data Structures in C
 
-![C](https://img.shields.io/badge/C-11-A8B9CC?logo=c&logoColor=black)
-![CMake](https://img.shields.io/badge/build-CMake%20%7C%20Make-064F8C?logo=cmake&logoColor=white)
-
 A small C library with classic data structures, all storing strings (`char *`): array list, linked list, queue, stack, hash table and binary search tree.
 
 Built during the **Programming II** course of the Telecommunications Engineering program at IFSC São José. The course provided the project template and the header files that define the API. The implementations are mine.
