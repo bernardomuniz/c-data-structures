@@ -8,6 +8,8 @@
 #include <libprg/fila.h>
 #include <libprg/pilha.h>
 #include <libprg/lista.h>
+#include <libprg/thash.h>
+#include <libprg/apb.h>
 
 
 #endif

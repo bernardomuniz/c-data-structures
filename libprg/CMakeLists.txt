@@ -38,7 +38,7 @@ add_library(libprg
 target_sources(libprg PUBLIC ${SOURCES})
 target_include_directories(libprg PUBLIC ${CMAKE_CURRENT_LIST_DIR}/src/include)
 
-target_compile_features(libprg PUBLIC c_std_17)
+target_compile_features(libprg PUBLIC c_std_11)
 
 # https://cmake.org/cmake/help/latest/prop_tgt/AUTOGEN_TARGETS_FOLDER.html
 source_group(
