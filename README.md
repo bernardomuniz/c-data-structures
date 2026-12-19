@@ -2,8 +2,6 @@
 
 A small C library with classic data structures, all storing strings (`char *`): array list, linked list, queue, stack, hash table and binary search tree.
 
-The CMake template and the header files that define the API were given as a starting point. The implementations are mine.
-
 ## Data structures
 
 | Header | Structure | Implementation | Main operations |
@@ -86,4 +84,4 @@ target_link_libraries(your_app PRIVATE libprg)
 
 ## License
 
-[MIT](LICENSE). The project template is by Emerson Ribeiro de Mello.
+[MIT](LICENSE)
