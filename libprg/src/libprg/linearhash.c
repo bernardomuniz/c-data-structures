@@ -4,7 +4,7 @@
 #include <libprg/linearhash.h>
 
 lista_linear_hash_t * lista_linear_hash_cria() {
-    lista_linear_hash_t *l = malloc(sizeof(par_t*));
+    lista_linear_hash_t *l = malloc(sizeof(lista_linear_hash_t));
 
     if (l != NULL) {
         l->quantidade = 0;
@@ -19,7 +19,12 @@ lista_linear_hash_t * lista_linear_hash_cria() {
 int lista_linear_hash_adiciona(lista_linear_hash_t * l, par_t *par) {
 
     if (l->quantidade == l->cap) {
-        return 0;
+        par_t **area = realloc(l->area, 2 * l->cap * sizeof(par_t*));
+        if (area == NULL) {
+            return 0;
+        }
+        l->area = area;
+        l->cap *= 2;
     }
 
     l->area[l->quantidade] = par;

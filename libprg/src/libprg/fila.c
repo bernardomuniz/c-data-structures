@@ -45,9 +45,11 @@ char* fila_remove(fila_t * fila) {
 
 void fila_limpa(fila_t * fila) {
     for(int i = 0; i < fila->quantidade; i++) {
-        free(fila->area[i]);
+        free(fila->area[(fila->inicio + i) % fila->cap]);
     }
     fila->quantidade = 0;
+    fila->inicio = 0;
+    fila->fim = 0;
 }
 
 void fila_destroi(fila_t * fila) {
@@ -68,6 +70,7 @@ int fila_vazia(fila_t * fila) {
     if(fila->quantidade == 0) {
         return 1;
     }
+    return 0;
 };
 
 char* fila_fim(fila_t *fila) {

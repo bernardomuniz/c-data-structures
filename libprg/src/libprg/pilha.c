@@ -41,6 +41,7 @@ int pilha_adiciona(pilha_t * pilha, char* valor) {
     //adicionar o valor ao topo da pilha
     pilha->area[pilha->quantidade] = strdup(valor); //a ultima posição é o primeiro valor
     pilha->quantidade++;
+    return 1;
 };
 
 // desempilha o valor que está na frente da pilha
@@ -54,6 +55,9 @@ char* pilha_remove(pilha_t * pilha) {
 };
 
 char* pilha_topo(pilha_t * pilha) {
+    if (pilha->quantidade == 0) {
+        return NULL;
+    }
     return pilha->area[pilha->quantidade - 1];
 };
 

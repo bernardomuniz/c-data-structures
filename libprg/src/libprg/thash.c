@@ -52,7 +52,12 @@ thash_t * thash_cria() {
      int pos = lista_linear_hash_procura_pos(tab->tab[linha], chave);
 
      if (pos != -1) {
-         tab->tab[linha]->area[pos]->valor = valor; //se quiser adicionar um valor a uma chave que ja existe
+         char *novo = strdup(valor); //se quiser adicionar um valor a uma chave que ja existe
+         if (novo == NULL) {
+             return 0;
+         }
+         free(tab->tab[linha]->area[pos]->valor);
+         tab->tab[linha]->area[pos]->valor = novo;
          return 1;
      }
 
@@ -61,7 +66,12 @@ thash_t * thash_cria() {
     {
         return 0;
     }
-    lista_linear_hash_adiciona(tab->tab[linha], par);
+    if (!lista_linear_hash_adiciona(tab->tab[linha], par)) {
+        free(par->chave);
+        free(par->valor);
+        free(par);
+        return 0;
+    }
     tab->quantidade++;
     return 1;
  };
@@ -104,8 +114,15 @@ int thash_remove(thash_t * tab, char* chave)
 
     if (pos != -1)
     {
-        free(tab->tab[linha]->area[pos]->valor);
-        free(tab->tab[linha]->area[pos]->chave);
+        lista_linear_hash_t * l = tab->tab[linha];
+        free(l->area[pos]->valor);
+        free(l->area[pos]->chave);
+        free(l->area[pos]);
+        for (int i = pos; i < l->quantidade - 1; i++)
+        {
+            l->area[i] = l->area[i + 1];
+        }
+        l->quantidade--;
         tab->quantidade--;
 
         return 1;
@@ -142,9 +159,17 @@ int thash_existe(thash_t * tab, char * chave)
 // destroi uma tabela hash
 void thash_destroi(thash_t * tab)
 {
-    for (int i = 0; i < tab->quantidade; i++)
+    for (int i = 0; i < tab->linhas; i++)
     {
-        free(tab->tab[i]);
+        lista_linear_hash_t * l = tab->tab[i];
+        for (int j = 0; j < l->quantidade; j++)
+        {
+            free(l->area[j]->chave);
+            free(l->area[j]->valor);
+            free(l->area[j]);
+        }
+        free(l->area);
+        free(l);
     }
     tab->quantidade = 0;
     free(tab->tab);

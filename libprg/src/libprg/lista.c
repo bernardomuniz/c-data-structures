@@ -54,6 +54,7 @@ int lista_adiciona(lista_t * lista, char* valor) {
     }
     lista->ultimo = nodo;
     lista->quantidade++;
+    return 1;
 };
 
 // testa se lista está vazia
@@ -161,10 +162,12 @@ int lista_remove(lista_t * lista, uint32_t pos) {
         nodo_t * ptr = anterior->proximo;
         anterior->proximo = ptr->proximo;
         if (lista->ultimo == ptr) {
-            lista->ultimo = lista->primeiro;
+            lista->ultimo = anterior;
         }
         destroi_nodo(ptr);
     }
+    lista->quantidade--;
+    return 1;
 }
 
 void lista_embaralha(lista_t * lista) {
@@ -212,6 +215,7 @@ int lista_ordena(lista_t * lista)
 
         return 1;
     }
+    return 1;
 }
 
 int lista_inverte(lista_t * lista) {
